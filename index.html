@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus Lost & Found Portal helps students report and recover lost belongings.">
+  <title>Campus Lost & Found Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">⌕</span><span>Campus<span class="brand-light">Find</span><small>LOST & FOUND PORTAL</small></span></a>
+    <nav><a href="#browse">Browse items</a><a href="#how">How it works</a></nav>
+    <button class="btn btn-primary" id="headerReport">＋ Report an item</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> YOUR CAMPUS, CONNECTED</span>
+        <h1>Lost something?<br><em>Let's find it.</em></h1>
+        <p>A little help from your campus community can bring your important things back. Report a lost item or help someone recover theirs.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroLost">I lost something <span>→</span></button>
+          <button class="btn btn-outline" id="heroFound">I found something</button>
+        </div>
+        <div class="trust-note"><span class="avatar-stack"><i>R</i><i>A</i><i>S</i></span><span>Small acts. Big help. <b>Made for students.</b></span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card card-back"><span class="mini-label">FOUND TODAY</span><div class="key-illustration">🔑</div><b>Keys found near library</b><small>Central Library · 10:42 AM</small></div>
+        <div class="art-card card-front"><div class="art-top"><span class="mini-label">RECENTLY RETURNED</span><span class="status-dot">●</span></div><div class="wallet-illustration">👛</div><b>One less thing to worry about.</b><small>Community makes it happen.</small></div>
+        <div class="floating-badge">✦ <b>Good things</b><br>happen together</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Portal statistics">
+      <div><span class="stat-icon blue">⌕</span><p><strong id="lostCount">0</strong><small>Items reported lost</small></p></div>
+      <div><span class="stat-icon green">✓</span><p><strong id="foundCount">0</strong><small>Items found</small></p></div>
+      <div><span class="stat-icon amber">↗</span><p><strong id="returnedCount">0</strong><small>Items returned</small></p></div>
+      <div><span class="stat-icon violet">♧</span><p><strong id="activeCount">0</strong><small>Active listings</small></p></div>
+    </section>
+
+    <section class="browse-section" id="browse">
+      <div class="section-heading"><div><span class="eyebrow">THE COMMUNITY BOARD</span><h2>Find what you're <em>looking for.</em></h2><p>Browse recent reports from around campus.</p></div><button class="text-button" id="viewAll">View all items →</button></div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search items, places or keywords..." aria-label="Search items"></label>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option><option>Electronics</option><option>ID & Cards</option><option>Bags & Wallets</option><option>Books & Notes</option><option>Keys</option><option>Clothing</option><option>Other</option></select>
+        <select id="statusFilter" aria-label="Filter by status"><option value="All">All reports</option><option value="Lost">Lost</option><option value="Found">Found</option><option value="Returned">Returned</option></select>
+      </div>
+      <div class="results-line"><span id="resultsLabel">Recent reports</span><span>Newest first</span></div>
+      <div class="item-grid" id="itemGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No matching items</h3><p>Try another keyword or category, or create a new report.</p><button class="btn btn-primary" id="emptyReport">＋ Report an item</button></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-intro"><span class="eyebrow">SIMPLE BY DESIGN</span><h2>Three steps.<br><em>One happy reunion.</em></h2><p>Getting something back shouldn't be complicated. Here's how CampusFind makes it easier.</p></div>
+      <div class="steps">
+        <article><span class="step-no">01</span><div class="step-icon">✎</div><h3>Post a report</h3><p>Share what you've lost or found, add a description and mention where it happened.</p></article>
+        <article><span class="step-no">02</span><div class="step-icon">⌕</div><h3>Search the board</h3><p>Browse listings and use filters to spot an item that matches your description.</p></article>
+        <article><span class="step-no">03</span><div class="step-icon">♡</div><h3>Reconnect</h3><p>Contact the person who posted it and arrange a safe handover on campus.</p></article>
+      </div>
+    </section>
+    <section class="cta"><div><span class="eyebrow">BE SOMEONE'S GOOD NEWS</span><h2>Found something? <em>Make someone's day.</em></h2><p>A quick report could help a fellow student get an important belonging back.</p></div><button class="btn btn-white" id="ctaFound">Report a found item →</button></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">⌕</span><span>Campus<span class="brand-light">Find</span><small>LOST & FOUND PORTAL</small></span></a><span>Built for a more helpful campus community.</span><span>Web Development Project · 2026</span></footer>
+
+  <dialog id="reportDialog">
+    <form id="reportForm" class="dialog-card">
+      <div class="dialog-head"><div><span class="eyebrow">CAMPUS COMMUNITY BOARD</span><h2 id="dialogTitle">Report an item</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <p class="dialog-subtitle">The more detail you share, the easier it is to reunite an item with its owner.</p>
+      <div class="form-grid">
+        <label>Report type <select id="itemStatus" required><option value="Lost">I lost this item</option><option value="Found">I found this item</option></select></label>
+        <label>Item name <input id="itemName" maxlength="60" required placeholder="e.g. Black wireless earbuds"></label>
+        <label>Category <select id="itemCategory" required><option>Electronics</option><option>ID & Cards</option><option>Bags & Wallets</option><option>Books & Notes</option><option>Keys</option><option>Clothing</option><option>Other</option></select></label>
+        <label>Campus location <input id="itemLocation" maxlength="80" required placeholder="e.g. Central Library"></label>
+        <label class="full">Date <input id="itemDate" type="date" required></label>
+        <label class="full">Description <textarea id="itemDescription" rows="3" maxlength="300" required placeholder="Colour, brand, identifying details..."></textarea></label>
+        <label>Contact name <input id="contactName" maxlength="50" required placeholder="Your name"></label>
+        <label>Contact email <input id="contactEmail" type="email" required placeholder="you@example.com"></label>
+      </div>
+      <p class="privacy-note">🔒 Demo note: contact details are stored only in this browser. Avoid posting sensitive personal information.</p>
+      <div class="dialog-actions"><button type="button" class="btn btn-outline" id="cancelDialog">Cancel</button><button class="btn btn-primary" type="submit">Publish report →</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
